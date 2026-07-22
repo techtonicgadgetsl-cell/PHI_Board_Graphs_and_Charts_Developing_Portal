@@ -64,6 +64,19 @@
             background-color: #047857;
         }
 
+        /* Section Titles */
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         /* Grid Cards Layout */
         .dashboard-grid { 
             display: grid; 
@@ -103,6 +116,7 @@
             color: #475569;
             margin-top: auto;
             box-shadow: 0 -2px 4px rgba(0,0,0,0.02);
+            line-height: 1.5;
         }
         .footer strong { color: #0f172a; }
 
@@ -119,19 +133,57 @@
             <h1>Public Health Inspector (PHI) Office Portal</h1>
             <p>Annual Display Board Graph Generator & Printable Reports Dashboard</p>
 
-            <!-- 02. Instruction Links -->
+            <!-- Instruction Links -->
             <div class="instruction-links">
                 <a href="Recording 2026-07-22 062622.mp4" class="btn-instruction" target="_blank">
                     🎬 Watch Instruction Video
                 </a>
-                <!-- Link added to instruction_manual.html below -->
                 <a href="instruction_manual.html" class="btn-instruction btn-manual" target="_blank">
                     📄 Read Instruction Manual
                 </a>
             </div>
         </div>
 
-        <!-- Portal Navigation Grid -->
+        <!-- SECTION 1: ADMINISTRATIVE FORMS & REGISTERS -->
+        <div class="section-title">
+            📋 Administrative Forms & Statistical Registers
+        </div>
+        <div class="dashboard-grid">
+
+            <!-- Health 795 - Page 39 -->
+            <div class="card" style="border-left-color: #2563eb;">
+                <div>
+                    <div class="card-header">
+                        <h3>Health 795 - Administration</h3>
+                        <span class="page-badge" style="background:#2563eb;">PAGE 39</span>
+                    </div>
+                    <p>Administrative basic information, GN Division dwellings, actual & estimated population register.</p>
+                </div>
+                <div class="btn-group">
+                    <a href="page39_health795.html" class="btn btn-open" target="_blank">Open Form Portal</a>
+                </div>
+            </div>
+
+            <!-- Health 796 - Pages 40-42 -->
+            <div class="card" style="border-left-color: #7c3aed;">
+                <div>
+                    <div class="card-header">
+                        <h3>Health 796 - Public Health Statistics</h3>
+                        <span class="page-badge" style="background:#7c3aed;">PAGES 40-42</span>
+                    </div>
+                    <p>5-Year Public Health Statistics Form (Population, Vital Stats, Diseases, Sanitation, Food & School Health).</p>
+                </div>
+                <div class="btn-group">
+                    <a href="page40_42_health796.html" class="btn btn-open" target="_blank">Open Form Portal</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECTION 2: ANNUAL DISPLAY BOARD GRAPH PORTALS -->
+        <div class="section-title">
+            📊 Annual Display Board Graph Portals
+        </div>
         <div class="dashboard-grid">
 
             <!-- Page 43 -->
@@ -144,7 +196,7 @@
                     <p>Specific communicable diseases graphs for Current Year & Previous Year.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page43_communicable.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page43_communicable.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -158,7 +210,7 @@
                     <p>4-Year NCD cases comparison (MI, Cancer, Diabetes, Stroke, Hypertension).</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page44_ncd.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page44_ncd.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -172,7 +224,7 @@
                     <p>Assessment of food handling establishments (A, B, C, D) & Food sampling charts.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page45_food_safety.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page45_food_safety.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -186,7 +238,7 @@
                     <p>Types of factories (F1-F6) & Factory quarterly inspection reports.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page46_occupational.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page46_occupational.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -200,7 +252,7 @@
                     <p>Solid waste disposal methods comparison (M1-M5) for Previous 2 Years.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page47_solid_waste.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page47_solid_waste.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -214,7 +266,7 @@
                     <p>Linked 4-graph master dashboard (Examined vs Defective vs Corrected).</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page48_school_health.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page48_school_health.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -228,7 +280,7 @@
                     <p>Specific diseases/defects detected & defects corrected analysis.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page49_specific_defects.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page49_specific_defects.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -242,7 +294,7 @@
                     <p>Target vs Immunized graphs for aTd, HPV I, HPV II and other vaccines.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page50_immunization.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page50_immunization.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
@@ -256,21 +308,21 @@
                     <p>Sanitary survey status, latrines, safe water supply, & garbage disposal.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="page51_school_sanitary.html" class="btn btn-open" target="_blank">Open Portal</a>
+                    <a href="page51_school_sanitary.html" class="btn btn-open" target="_blank">Open Graph Portal</a>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <!-- 03. Footer Developer Credits -->
+    <!-- Footer Developer Credits -->
     <div class="footer">
         Designed & Developed By:<br>
-            <strong>Supun C Perera</strong><br>
-            📞 Contact: 0779054319 / 0725280660<br>
-            Public Health Inspector - Poththapitiya <br>
-	    Regional Health Training Center - Kadugannawa and <br>
-            Medical Officer of Health Office - Yatinuwara<br>
+        <strong>Supun C Perera</strong><br>
+        📞 Contact: 0779054319 / 0725280660<br>
+        Public Health Inspector - Poththapitiya <br>
+        Regional Health Training Center - Kadugannawa and <br>
+        Medical Officer of Health Office - Yatinuwara<br>
     </div>
 
 </body>

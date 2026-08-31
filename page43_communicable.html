@@ -30,7 +30,7 @@
         /* --- A4 Printable Box & Decorative Border --- */
         .print-a4-page {
             background: #ffffff;
-            border: 4px double #000; /* Executive Double Border */
+            border: 4px double #000;
             padding: 20px;
             margin-bottom: 25px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.08);
@@ -164,11 +164,9 @@
 <div class="container">
     <h2>PHI Office Data Portal</h2>
 
-    <!-- PRINTABLE A4 PAGE (INCLUDES A4 BORDER) -->
     <div class="print-a4-page">
         <div class="page-title">SPECIFIC COMMUNICABLE DISEASES</div>
 
-        <!-- CURRENT YEAR GRAPH -->
         <div class="chart-card">
             <div class="chart-header" id="headerCurrentYear">CURRENT YEAR</div>
             <div class="chart-wrapper">
@@ -176,7 +174,6 @@
             </div>
         </div>
 
-        <!-- PREVIOUS YEAR GRAPH -->
         <div class="chart-card">
             <div class="chart-header" id="headerPreviousYear">PREVIOUS YEAR</div>
             <div class="chart-wrapper">
@@ -185,7 +182,6 @@
         </div>
     </div>
 
-    <!-- 0. ANNUAL YEAR SETUP PORTAL -->
     <div class="portal-card">
         <h3>0. Annual Year Setup (Auto / Manual)</h3>
         <p style="font-size: 12px; color: #555;">Current Year automatically sets to current system year and Previous Year to (Current - 1). You can also manually override them.</p>
@@ -202,7 +198,6 @@
         <button type="button" class="btn btn-config" onclick="applyYearHeaders()">Update Year Labels</button>
     </div>
 
-    <!-- 1. ANNUAL DISEASE CONFIGURATION -->
     <div class="portal-card">
         <h3>1. Annual Disease Configuration (Set 5 Active Diseases)</h3>
         <p style="font-size: 12px; color: #555;">Choose 5 specific diseases for the year. Line colors & legend labels will be updated automatically across both graphs.</p>
@@ -231,7 +226,6 @@
         <button type="button" class="btn btn-config" onclick="applyDiseaseConfig()">Set Active Diseases</button>
     </div>
 
-    <!-- 2. BULK MONTHLY DATA ENTRY PORTAL -->
     <div class="portal-card">
         <h3>2. Monthly Bulk Data Entry Portal</h3>
         <p style="font-size: 12px; color: #555;">Select year & month, then fill values for all 5 diseases and save all at once.</p>
@@ -264,27 +258,26 @@
                 </div>
             </div>
 
-            <!-- D1 to D5 Bulk Inputs -->
             <div class="form-grid">
                 <div class="form-group">
                     <label id="lblD1" style="color: red;">D1: Cases</label>
-                    <input type="number" id="valD1" min="0" value="0">
+                    <input type="number" id="valD1" min="0" placeholder="0">
                 </div>
                 <div class="form-group">
                     <label id="lblD2" style="color: blue;">D2: Cases</label>
-                    <input type="number" id="valD2" min="0" value="0">
+                    <input type="number" id="valD2" min="0" placeholder="0">
                 </div>
                 <div class="form-group">
                     <label id="lblD3" style="color: #d1b200;">D3: Cases</label>
-                    <input type="number" id="valD3" min="0" value="0">
+                    <input type="number" id="valD3" min="0" placeholder="0">
                 </div>
                 <div class="form-group">
                     <label id="lblD4" style="color: green;">D4: Cases</label>
-                    <input type="number" id="valD4" min="0" value="0">
+                    <input type="number" id="valD4" min="0" placeholder="0">
                 </div>
                 <div class="form-group">
                     <label id="lblD5" style="color: purple;">D5: Cases</label>
-                    <input type="number" id="valD5" min="0" value="0">
+                    <input type="number" id="valD5" min="0" placeholder="0">
                 </div>
             </div>
 
@@ -299,7 +292,6 @@
 
     const months = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
-    // Disease List with Chikungunya
     const diseaseList = [
         "Cholera", "Plague", "Yellow Fever",
         "Acute Poliomyelitis / AFP", "Chicken pox", "Chikungunya", "Dengue Fever / DHF",
@@ -319,21 +311,21 @@
         "Typhus Fever"
     ];
 
-    // Zero-filled initialization
+    // මෙහි 0 වෙනුවට null අගයන් ලබා දී ඇත. එවිට data enter නොකළ මාස graph එකේ අඳින්නේ නැත.
     const initialData = {
         current: [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null]
         ],
         previous: [
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null],
+            [null, null, null, null, null, null, null, null, null, null, null, null]
         ]
     };
 
@@ -396,6 +388,7 @@
             },
             options: {
                 responsive: true,
+                spanGaps: false, // This ensures empty data points don't connect
                 plugins: {
                     legend: {
                         position: 'right',
@@ -413,10 +406,8 @@
                     },
                     y: {
                         title: { display: true, text: 'NO. OF CASES', font: { weight: 'bold', size: 11 } },
-                        beginAtZero: true, /* Dynamic Y-Axis Adjustment Enabled */
-                        ticks: { 
-                            precision: 0 
-                        },
+                        beginAtZero: true,
+                        ticks: { precision: 0 },
                         grid: { color: '#ccc' }
                     }
                 }
@@ -453,7 +444,6 @@
         alert('Active Diseases Updated Successfully!');
     }
 
-    // Save All 5 Diseases At Once Function
     function saveAllMonthlyData() {
         const targetYear = document.getElementById('targetYear').value;
         const monthIndex = parseInt(document.getElementById('selectMonth').value);
@@ -461,8 +451,17 @@
         let chartToUpdate = (targetYear === 'current') ? currentChart : previousChart;
 
         for (let i = 0; i < 5; i++) {
-            let val = parseInt(document.getElementById(`valD${i+1}`).value);
-            chartToUpdate.data.datasets[i].data[monthIndex] = (isNaN(val) || val < 0) ? 0 : val;
+            let inputVal = document.getElementById(`valD${i+1}`).value;
+            
+            // Input එක හිස් නම් null විදිහට තියාගන්නවා (එවිට graph එක 0 ට යන්නේ නැත). 
+            // අගයක් තිබේ නම් එය Number එකක් කරගන්නවා.
+            let val = (inputVal === "") ? null : parseInt(inputVal);
+            
+            if (val !== null && (isNaN(val) || val < 0)) {
+                val = 0;
+            }
+
+            chartToUpdate.data.datasets[i].data[monthIndex] = val;
         }
 
         chartToUpdate.update();
